@@ -1,0 +1,372 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Atrapa las Estrellas - Galaxy Adventure</title>
+<link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+
+<div class="universe">
+
+    <div class="nebula nebula-one"></div>
+    <div class="nebula nebula-two"></div>
+
+    <header class="top-header">
+        <div class="brand">
+            <span class="brand-icon">🚀</span>
+            <div>
+                <h1>ATRAPA LAS ESTRELLAS</h1>
+                <p>GALAXY ADVENTURE</p>
+            </div>
+        </div>
+
+        <div class="player-wallet">
+            <span>🪙</span>
+            <strong id="wallet">0</strong>
+            <span class="wallet-label">MONEDAS</span>
+        </div>
+    </header>
+
+    <main class="main-container">
+
+        <nav class="main-navigation">
+            <button class="nav-button active" data-page="home">🏠 INICIO</button>
+            <button class="nav-button" data-page="shop">🚀 HANGAR</button>
+            <button class="nav-button" data-page="upgrades">⚡ MEJORAS</button>
+        </nav>
+
+        <section id="home-page" class="page active">
+
+            <div class="hero-section">
+                <div class="hero-content">
+                    <span class="eyebrow">EL UNIVERSO TE ESPERA</span>
+                    <h2>CONQUISTA<br><span>LA GALAXIA</span></h2>
+                    <p>
+                        Recolecta estrellas, derrota los desafíos espaciales,
+                        desbloquea naves legendarias y conviértete en el
+                        mejor explorador del universo.
+                    </p>
+
+                    <div class="hero-buttons">
+                        <button id="play-button" class="primary-button">
+                            🚀 JUGAR AHORA
+                        </button>
+                        <button class="secondary-button" data-goto="shop">
+                            EXPLORAR NAVES
+                        </button>
+                    </div>
+
+                    <div class="hero-stats">
+                        <div>
+                            <strong id="best-score">0</strong>
+                            <span>RÉCORD</span>
+                        </div>
+                        <div>
+                            <strong id="games-played">0</strong>
+                            <span>PARTIDAS</span>
+                        </div>
+                        <div>
+                            <strong id="stars-total">0</strong>
+                            <span>ESTRELLAS</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="hero-ship">
+                    <div class="orbit orbit-one"></div>
+                    <div class="orbit orbit-two"></div>
+                    <div class="hero-planet">🪐</div>
+                    <div id="preview-ship" class="hero-rocket">🚀</div>
+                    <div class="hero-spark spark-one">✦</div>
+                    <div class="hero-spark spark-two">✧</div>
+                    <div class="hero-spark spark-three">⭐</div>
+                </div>
+            </div>
+
+            <div class="section-heading">
+                <div>
+                    <span class="eyebrow">TU PROGRESO</span>
+                    <h3>PERFIL DEL EXPLORADOR</h3>
+                </div>
+                <span class="level-badge" id="profile-level">NIVEL 1</span>
+            </div>
+
+            <div class="profile-panel">
+                <div class="profile-avatar">👨‍🚀</div>
+                <div class="profile-info">
+                    <strong>CAPITÁN GALÁCTICO</strong>
+                    <span id="profile-xp">0 / 100 XP</span>
+                    <div class="xp-track">
+                        <div id="xp-bar"></div>
+                    </div>
+                </div>
+                <div class="profile-rank">
+                    <span>RANGO</span>
+                    <strong id="profile-rank">CADETE</strong>
+                </div>
+            </div>
+
+            <div class="section-heading">
+                <div>
+                    <span class="eyebrow">DESCUBRE</span>
+                    <h3>UNIVERSO DE AVENTURAS</h3>
+                </div>
+            </div>
+
+            <div class="feature-grid">
+                <article class="feature-card">
+                    <div class="feature-art art-blue">🌌</div>
+                    <h4>EXPLORACIÓN</h4>
+                    <p>Recorre el espacio y descubre nuevos desafíos.</p>
+                </article>
+
+                <article class="feature-card">
+                    <div class="feature-art art-purple">💎</div>
+                    <h4>RECOMPENSAS</h4>
+                    <p>Consigue monedas y desbloquea contenido especial.</p>
+                </article>
+
+                <article class="feature-card">
+                    <div class="feature-art art-orange">☄️</div>
+                    <h4>SUPERVIVENCIA</h4>
+                    <p>Evita meteoritos y supera cada misión.</p>
+                </article>
+            </div>
+
+        </section>
+
+
+        <section id="shop-page" class="page">
+
+            <div class="page-heading">
+                <span class="eyebrow">CENTRO DE PERSONALIZACIÓN</span>
+                <h2>🚀 HANGAR ESPACIAL</h2>
+                <p>Elige tu nave favorita y prepárate para explorar.</p>
+            </div>
+
+            <div class="hangar-showcase">
+                <div class="hangar-light"></div>
+                <div id="hangar-preview" class="hangar-ship">🚀</div>
+                <div class="hangar-platform"></div>
+                <div class="hangar-selected">
+                    <span>NAVE SELECCIONADA</span>
+                    <strong id="selected-ship-name">EXPLORADORA</strong>
+                    <small id="selected-ship-description">Una nave equilibrada para comenzar.</small>
+                </div>
+            </div>
+
+            <div class="section-heading">
+                <h3>CATÁLOGO DE NAVES</h3>
+                <span class="catalog-count">6 MODELOS</span>
+            </div>
+
+            <div id="ship-catalog" class="ship-grid"></div>
+
+        </section>
+
+
+        <section id="upgrades-page" class="page">
+
+            <div class="page-heading">
+                <span class="eyebrow">LABORATORIO TECNOLÓGICO</span>
+                <h2>⚡ MEJORAS ESPACIALES</h2>
+                <p>Potencia tu nave para convertirte en un explorador superior.</p>
+            </div>
+
+            <div class="upgrade-grid">
+
+                <article class="upgrade-card">
+                    <div class="upgrade-art">🛡️</div>
+                    <span class="upgrade-type">DEFENSA</span>
+                    <h3>ESCUDO DE ENERGÍA</h3>
+                    <p>Reduce el impacto de los meteoritos y mejora tu resistencia.</p>
+                    <div class="upgrade-level">
+                        NIVEL <strong id="shield-level">0</strong> / 5
+                    </div>
+                    <div class="upgrade-track">
+                        <div id="shield-progress"></div>
+                    </div>
+                    <button class="buy-upgrade" data-upgrade="shield" id="shield-buy">
+                        MEJORAR · 🪙 100
+                    </button>
+                </article>
+
+                <article class="upgrade-card">
+                    <div class="upgrade-art">🧲</div>
+                    <span class="upgrade-type">RECOLECCIÓN</span>
+                    <h3>IMÁN GALÁCTICO</h3>
+                    <p>Atrae estrellas cercanas hacia tu nave automáticamente.</p>
+                    <div class="upgrade-level">
+                        NIVEL <strong id="magnet-level">0</strong> / 5
+                    </div>
+                    <div class="upgrade-track">
+                        <div id="magnet-progress"></div>
+                    </div>
+                    <button class="buy-upgrade" data-upgrade="magnet" id="magnet-buy">
+                        MEJORAR · 🪙 100
+                    </button>
+                </article>
+
+                <article class="upgrade-card">
+                    <div class="upgrade-art">🔥</div>
+                    <span class="upgrade-type">VELOCIDAD</span>
+                    <h3>MOTOR DE FOTONES</h3>
+                    <p>Incrementa la velocidad de desplazamiento de tu nave.</p>
+                    <div class="upgrade-level">
+                        NIVEL <strong id="engine-level">0</strong> / 5
+                    </div>
+                    <div class="upgrade-track">
+                        <div id="engine-progress"></div>
+                    </div>
+                    <button class="buy-upgrade" data-upgrade="engine" id="engine-buy">
+                        MEJORAR · 🪙 100
+                    </button>
+                </article>
+
+                <article class="upgrade-card">
+                    <div class="upgrade-art">💰</div>
+                    <span class="upgrade-type">ECONOMÍA</span>
+                    <h3>RECOLECTOR DE CRÉDITOS</h3>
+                    <p>Consigue más monedas por cada estrella recogida.</p>
+                    <div class="upgrade-level">
+                        NIVEL <strong id="bonus-level">0</strong> / 5
+                    </div>
+                    <div class="upgrade-track">
+                        <div id="bonus-progress"></div>
+                    </div>
+                    <button class="buy-upgrade" data-upgrade="bonus" id="bonus-buy">
+                        MEJORAR · 🪙 100
+                    </button>
+                </article>
+
+            </div>
+
+        </section>
+
+
+        <section id="game-page" class="page">
+
+            <div class="game-heading">
+                <div>
+                    <span class="eyebrow">MISIÓN EN CURSO</span>
+                    <h2>🌌 CAMPO DE BATALLA</h2>
+                </div>
+                <button id="exit-game" class="exit-button">✕ SALIR</button>
+            </div>
+
+            <div class="game-hud">
+                <div class="hud-box">
+                    <small>PUNTOS</small>
+                    <strong id="score">0</strong>
+                </div>
+                <div class="hud-box">
+                    <small>MONEDAS</small>
+                    <strong id="game-coins">0</strong>
+                </div>
+                <div class="hud-box">
+                    <small>VIDAS</small>
+                    <strong id="lives">3</strong>
+                </div>
+                <div class="hud-box">
+                    <small>TIEMPO</small>
+                    <strong id="time">90</strong>
+                </div>
+                <div class="hud-box">
+                    <small>NIVEL</small>
+                    <strong id="level">1</strong>
+                </div>
+            </div>
+
+            <div class="mission-progress">
+                <div>
+                    <span>PROGRESO DE MISIÓN</span>
+                    <span id="mission-text">0 / 500</span>
+                </div>
+                <div class="mission-track">
+                    <div id="mission-bar"></div>
+                </div>
+            </div>
+
+            <div class="game-shell">
+                <div class="game-topline">
+                    <span>SECTOR 01 · GALAXIA CENTRAL</span>
+                    <span id="game-status">EN ESPERA</span>
+                </div>
+
+                <div id="game-area">
+
+                    <div id="game-stars"></div>
+
+                    <div class="game-planet planet-a">🪐</div>
+                    <div class="game-planet planet-b">🌙</div>
+
+                    <div id="player" class="player">
+                        <div class="ship-flame"></div>
+                        <span id="player-ship">🚀</span>
+                        <div id="shield-effect"></div>
+                    </div>
+
+                    <div id="game-message"></div>
+
+                    <div id="game-overlay" class="game-overlay">
+                        <div class="game-modal">
+                            <div class="modal-icon">🚀</div>
+                            <span class="eyebrow">PREPARACIÓN DE MISIÓN</span>
+                            <h2 id="modal-title">¡DESPEGA, EXPLORADOR!</h2>
+                            <p id="modal-description">
+                                Recoge estrellas, consigue monedas y evita los meteoritos.
+                            </p>
+                            <div class="modal-rewards">
+                                <span>⭐ +10 PUNTOS</span>
+                                <span>🪙 MONEDAS</span>
+                                <span>☄️ EVITA METEORITOS</span>
+                            </div>
+                            <button id="start-game" class="primary-button">
+                                🚀 INICIAR MISIÓN
+                            </button>
+                        </div>
+                    </div>
+
+                </div>
+
+                <div class="game-legend">
+                    <span>⭐ ESTRELLA</span>
+                    <span>💎 GEMA</span>
+                    <span>🪙 MONEDA</span>
+                    <span>☄️ METEORITO</span>
+                </div>
+            </div>
+
+            <div class="game-controls">
+                <div class="keyboard-hint">
+                    <span>⬅️</span> MOVER
+                    <span>➡️</span> MOVER
+                    <span>ESC</span> PAUSAR
+                </div>
+                <div class="touch-controls">
+                    <button id="left-control">⬅</button>
+                    <button id="right-control">➡</button>
+                </div>
+                <button id="pause-game" class="pause-game-button">⏸ PAUSAR</button>
+            </div>
+
+        </section>
+
+
+        <footer class="footer">
+            <h3>🚀 ATRAPA LAS ESTRELLAS</h3>
+            <p>Una aventura creada con HTML, CSS y JavaScript.</p>
+            <span>GALAXY ADVENTURE · 2026</span>
+        </footer>
+
+    </main>
+
+</div>
+
+<script src="funciones.js"></script>
+
+</body>
+</html>
